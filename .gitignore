@@ -1,0 +1,12 @@
+# Data (too big for GitHub, download from the source)
+data/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Python cache
+__pycache__/
+
+# Virtual environments
+.venv/
+venv/
