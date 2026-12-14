@@ -15,3 +15,9 @@ Some missing values are written as text (for example "Unknown" or "NO COMMODITY 
 - **Positive discounts:** 36 rows have RETAIL_DISC > 0, which is probably an error. They are too few to change the results.
 - **$0 sales:**  18,850 rows (0.7%) have a SALES_VALUE of 0. They are probably free items, like promotional products or "buy one, get one free" offers. We will keep them, because they add $0 to total spend and don't change the results. Many of these rows (7,839) belong to products with an empty DEPARTMENT, another hidden missing value.
 - **Time range:** DAY goes from 1 to 711 and WEEK_NO from 1 to 102, about 2 years of data, as expected.
+
+
+## 4. Campaign overview
+- **3 campaign types with different designs:** TypeA has 5 large campaigns (about 796 households each), TypeB has 19 small campaigns (about 140 households each), and TypeC has 6 long campaigns (about 74 days, about 96 households each). Because of these differences, campaign types will be compared per campaign and per household, not by total sales.
+- **Baseline period:** The first campaign starts on day 224. The first 223 days have no campaigns, so they show how much customers spend normally. This period will be used as the "before" in the spend lift.
+- **Incomplete last campaign:** The last campaign ends on day 719, but the transaction data ends on day 711. We can't see the last 8 days of that campaign, so it will only be measured until day 711.
