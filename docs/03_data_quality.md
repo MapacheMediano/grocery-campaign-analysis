@@ -21,3 +21,13 @@ Some missing values are written as text (for example "Unknown" or "NO COMMODITY 
 - **3 campaign types with different designs:** TypeA has 5 large campaigns (about 796 households each), TypeB has 19 small campaigns (about 140 households each), and TypeC has 6 long campaigns (about 74 days, about 96 households each). Because of these differences, campaign types will be compared per campaign and per household, not by total sales.
 - **Baseline period:** The first campaign starts on day 224. The first 223 days have no campaigns, so they show how much customers spend normally. This period will be used as the "before" in the spend lift.
 - **Incomplete last campaign:** The last campaign ends on day 719, but the transaction data ends on day 711. We can't see the last 8 days of that campaign, so it will only be measured until day 711.
+
+
+## 5. Cleaning summary
+| Problem | Action | Result |
+|---|---|---|
+| Duplicate coupons | Removed with `drop_duplicates()` | 124,548 → 119,384 rows |
+| Gas and misc transactions | Excluded KIOSK-GAS and MISC SALES TRAN | 2,595,732 → 2,567,623 rows (about 1% removed) |
+| "None/Unknown" in KID_CATEGORY_DESC | New column `has_kids` using HH_COMP_DESC | Yes: 243, No: 494, Unknown: 64 |
+
+Clean tables are saved in `data/processed/`. The raw files were not modified.
